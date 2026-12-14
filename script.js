@@ -1,11 +1,15 @@
 function deepEquals(a, b) {
+  if (a === null || b === null || a === undefined || b === undefined) {
+    return a === b;
+  }
+
   if (Number.isNaN(a) && Number.isNaN(b)) return true;
 
   if (a === b) return true;
 
   if (typeof a !== typeof b) return false;
 
-  if (a === null || b === null || typeof a !== "object") return false;
+  if (typeof a !== "object") return false;
 
   const aIsArray = Array.isArray(a);
   const bIsArray = Array.isArray(b);
@@ -31,5 +35,3 @@ function deepEquals(a, b) {
 
   return true;
 }
-
-module.exports=deepEquals;
